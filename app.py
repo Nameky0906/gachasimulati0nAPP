@@ -225,8 +225,8 @@ if run_button:
     with left:
         st.markdown("### 🟦 第一池：一般卡池")
         st.metric("平均成本等值", data1["平均成本等值"])
-        st.metric("P75 成本", data1["P75"])
-        st.metric("P95 成本", data1["P95"])
+        st.metric("PR75 成本", data1["PR75"])
+        st.metric("PR95 成本", data1["PR95"])
         st.dataframe(
             [{"統計項目": k, "結果": v} for k, v in data1.items()],
             hide_index=True,
@@ -236,8 +236,8 @@ if run_button:
     with right:
         st.markdown("### 🟪 第二池：特殊卡池")
         st.metric("平均成本等值", data2["平均成本等值"])
-        st.metric("P75 成本", data2["P75"])
-        st.metric("P95 成本", data2["P95"])
+        st.metric("PR75 成本", data2["PR75"])
+        st.metric("PR95 成本", data2["PR95"])
         st.dataframe(
             [{"統計項目": k, "結果": v} for k, v in data2.items()],
             hide_index=True,
