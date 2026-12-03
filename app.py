@@ -145,11 +145,11 @@ def summarize(results, include_prize=False):
         "平均實際抽數": f"{statistics.mean(actual):.2f}",
         "平均成本等值": f"{statistics.mean(cost):.2f}",
         "平均免費觸發": f"{statistics.mean(free):.2f}",
-        "P50": f"{percentile(cost, 0.50):.2f}",
-        "P75": f"{percentile(cost, 0.75):.2f}",
-        "P90": f"{percentile(cost, 0.90):.2f}",
-        "P95": f"{percentile(cost, 0.95):.2f}",
-        "P99": f"{percentile(cost, 0.99):.2f}",
+        "PR50": f"{percentile(cost, 0.50):.2f}",
+        "PR75": f"{percentile(cost, 0.75):.2f}",
+        "PR90": f"{percentile(cost, 0.90):.2f}",
+        "PR95": f"{percentile(cost, 0.95):.2f}",
+        "PR99": f"{percentile(cost, 0.99):.2f}",
         "模擬中最差成本": f"{max(cost):.2f}",
     }
 
@@ -248,11 +248,11 @@ if run_button:
     comparison_rows = []
     for label, key in [
         ("平均成本等值", "平均成本等值"),
-        ("P50", "P50"),
-        ("P75", "P75"),
-        ("P90", "P90"),
-        ("P95", "P95"),
-        ("P99", "P99"),
+        ("PR50", "PR50"),
+        ("PR75", "PR75"),
+        ("PR90", "PR90"),
+        ("PR95", "PR95"),
+        ("PR99", "PR99"),
         ("模擬中最差成本", "模擬中最差成本"),
     ]:
         comparison_rows.append({
@@ -263,10 +263,6 @@ if run_button:
 
     st.dataframe(comparison_rows, hide_index=True, use_container_width=True)
 
-    st.caption(
-        "注意：目前保留你貼上的一般卡池規則，包括額外的 0.3% 中 5 顆寶石事件。"
-        "若這不是實際規則，請先修改程式再部署。"
-    )
 
 else:
     st.markdown("### 使用方式")
